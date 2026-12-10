@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b32">
+  <meta name="description" content="Krizlik Official – osobná stránka o technológiách, hrách a projektoch.">
+  <title>Krizlik Official</title>
+  <style>
+    :root{--navy:#071b32;--navy2:#0c2945;--blue:#36a9ff;--mint:#42e0b5;--ink:#eaf5ff;--muted:#a9bfd2}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--navy);color:var(--ink);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1100px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#071b32eF;border-bottom:1px solid #ffffff18;backdrop-filter:blur(14px)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:900;letter-spacing:1.5px;font-size:1.15rem}.brand span{color:var(--mint)}
+    .links{display:flex;gap:24px;color:var(--muted);font-size:.94rem}.links a:hover{color:var(--mint)}
+    .menu{display:none;background:none;border:1px solid #ffffff35;color:white;border-radius:10px;padding:8px 12px}
+    .hero{min-height:610px;display:grid;align-items:center;position:relative;overflow:hidden}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+    .hero:before{width:430px;height:430px;background:#168bff22;right:-80px;top:50px}
+    .hero:after{width:300px;height:300px;background:#42e0b51c;left:-120px;bottom:-80px}
+    .hero-content{position:relative;z-index:1;max-width:760px;padding:80px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--mint);border:1px solid #42e0b544;background:#42e0b50d;padding:7px 13px;border-radius:99px;font-size:.85rem}
+    h1{font-size:clamp(3rem,8vw,6.4rem);line-height:.98;letter-spacing:-4px;margin:25px 0 18px}
+    h1 span{background:linear-gradient(90deg,var(--blue),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:610px;color:var(--muted);font-size:1.12rem}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:750;border:1px solid #ffffff2b;transition:.2s}
+    .primary{background:linear-gradient(100deg,#168bff,#28cda9);color:#04182b;border:0}.btn:hover{transform:translateY(-3px)}
+    section{padding:76px 0}.section-kicker{color:var(--mint);font-size:.82rem;text-transform:uppercase;letter-spacing:2px;font-weight:800}
+    h2{font-size:clamp(2rem,4vw,3rem);margin:8px 0 12px;letter-spacing:-1px}
+    .intro{color:var(--muted);max-width:650px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+    .card{padding:25px;border:1px solid #ffffff18;background:linear-gradient(145deg,#102d49,#0a2038);border-radius:18px;min-height:190px}
+    .emoji{font-size:2rem}.card h3{margin:13px 0 5px}.card p{margin:0;color:var(--muted);font-size:.95rem}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+    .about-panel{border-radius:22px;padding:30px;background:linear-gradient(135deg,#123b5b,#0d2b45);border:1px solid #ffffff1b}
+    .about-panel strong{font-size:1.3rem}.about-panel p{color:var(--muted)}
+    .contact{background:linear-gradient(120deg,#0d2b48,#0a2038);border:1px solid #ffffff1b;border-radius:24px;padding:34px}
+    footer{border-top:1px solid #ffffff18;padding:25px 0;color:var(--muted);font-size:.9rem}
+    footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:760px){.links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px 4%;background:#071b32;flex-direction:column;gap:15px}.links.open{display:flex}.menu{display:block}.grid{grid-template-columns:1fr}.about{grid-template-columns:1fr}.hero{min-height:550px}h1{letter-spacing:-2px}}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+    .photo-card{margin:0;overflow:hidden;border:1px solid #ffffff20;background:linear-gradient(145deg,#102d49,#0a2038);border-radius:18px}
+    .photo-card img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#061426}
+    .photo-card figcaption{padding:15px 18px;display:flex;flex-direction:column;gap:3px}
+    .photo-card figcaption span{color:var(--muted);font-size:.9rem}
+    @media(max-width:700px){.photo-grid{grid-template-columns:1fr}.photo-card img{max-height:440px}}
+
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#domov">KRIZLIK<span>.</span></a>
+    <button class="menu" id="menu" aria-label="Otvoriť menu" aria-expanded="false">Menu ☰</button>
+    <div class="links" id="links">
+      <a href="#domov">Domov</a><a href="#o-mne">O mne</a><a href="#zaujmy">Moje záujmy</a><a href="#projekty">Projekty</a><a href="#pc">Môj počítač</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="domov">
+    <div class="wrap hero-content">
+      <div class="eyebrow">✦ Vitaj na mojej oficiálnej stránke</div>
+      <h1>KRIZLIK<br><span>OFFICIAL</span></h1>
+      <p class="lead">Technológie, hry, kreativita a nové nápady. Toto je moje miesto na internete — vitaj!</p>
+      <div class="actions"><a class="btn primary" href="#o-mne">Spoznaj ma</a><a class="btn" href="#projekty">Moje projekty ↓</a></div>
+    </div>
+  </section>
+  <section id="o-mne">
+    <div class="wrap about">
+      <div><div class="section-kicker">Niečo o mne</div><h2>Vitaj v mojom svete.</h2><p class="intro">Som Krizlik a zaujímam sa o digitálny svet. Na tejto stránke nájdeš moje záujmy, projekty a novinky, ktoré sem postupne pridám.</p></div>
+    </div>
+  </section>
+  <section id="zaujmy">
+    <div class="wrap"><div class="section-kicker">Čo ma baví</div><h2>Moje záujmy</h2><p class="intro">Tri témy, ktoré tvoria základ stránky. Neskôr ich môžeme upraviť podľa teba.</p>
+      <div class="grid">
+        <article class="card"><div class="emoji">💻</div><h3>Technológie</h3><p>Počítače, softvér, Windows a zaujímavé technologické novinky.</p></article>
+        <article class="card"><div class="emoji">🎮</div><h3>Gaming</h3><p>Hry, herné zážitky a všetko zo sveta gamingu.</p></article>
+        <article class="card"><div class="emoji">🚀</div><h3>Kreatívne projekty</h3><p>Nové nápady, vlastné projekty a veci, ktoré sa učím vytvárať.</p></article>
+      </div>
+    </div>
+  </section>
+  <section id="projekty">
+    <div class="wrap"><div class="section-kicker">Moja tvorba</div><h2>Projekty</h2><p class="intro">Pozri si moje videá a tvorbu na YouTube.</p>
+      <div class="card" style="max-width:560px;margin-top:24px">
+        <div class="emoji">▶️</div>
+        <h3>Krizlik na YouTube</h3>
+        <p>Klikni a dostaneš sa na môj YouTube kanál. Ak sa ti moja tvorba páči, daj mi odber — budem za to veľmi rád! ❤️</p>
+        <a class="btn primary" href="https://www.youtube.com/@Krizlik" target="_blank" rel="noopener noreferrer">Prejsť na môj YouTube kanál ↗</a>
+      </div></div>
+  </section>
+
+  <section id="pc">
+    <div class="wrap">
+      <div class="section-kicker">Moja technika</div>
+      <h2>Môj počítač ASUS E510</h2>
+      <p class="intro">Toto je počítač, ktorý používam. Tu sú jeho základné parametre a moje úprimné skúsenosti.</p>
+      <div class="grid">
+        <article class="card"><div class="emoji">🧠</div><h3>Procesor</h3><p>Intel(R) Celeron(R) N4020 CPU @ 1.10 GHz</p></article>
+        <article class="card"><div class="emoji">⚡</div><h3>Operačná pamäť</h3><p>8,00 GB RAM (použiteľná pamäť: 7,83 GB), rýchlosť 2400 MT/s</p></article>
+        <article class="card"><div class="emoji">🎨</div><h3>Grafická karta</h3><p>Intel(R) UHD Graphics 600 · 512 MB</p></article>
+        <article class="card"><div class="emoji">💾</div><h3>Úložisko</h3><p>117 GB celková kapacita · podľa zobrazených údajov sa používa 68 GB</p></article>
+        <article class="card"><div class="emoji">🪟</div><h3>Operačný systém</h3><p>Windows 11 Home · verzia 26H2</p></article>
+        <article class="card"><div class="emoji">🧩</div><h3>Systém</h3><p>64-bitový operačný systém · procesor typu x64</p></article>
+      </div>
+      <div class="about-panel" style="margin-top:22px">
+        <strong>🖥️ Ďalšie informácie o zariadení</strong>
+        <p><b>Názov zariadenia:</b> ASUS-E510</p>
+        <p><b>Dátum inštalácie systému:</b> 2. 11. 2025</p>
+        <p><b>Zostava operačného systému:</b> 26300.9818</p>
+        <p><b>Prostredie funkcií Windowsu:</b> 1000.26100.385.0</p>
+        <p><b>Pero a dotyk:</b> Vstup perom ani dotykom nie je pre túto obrazovku k dispozícii.</p>
+      </div>
+      <div class="about-panel" style="margin-top:22px">
+        <strong>⭐ Moje hodnotenie počítača</strong>
+        <p>S týmto počítačom som vo všeobecnosti spokojný. Na bežné používanie, internet, školské úlohy a každodenné veci mi dobre slúži. Nie vždy je to však úplne ideálne — občas sa zobrazí chybové hlásenie alebo sa objaví menší problém, ktorý vie používanie znepríjemniť.</p>
+        <p>Napriek tomu si vážim, že ho mám a že mi pomáha pri práci aj zábave. Každý počítač má svoje limity a dôležité je vedieť, na čo ho najlepšie využívať. ASUS E510 je súčasťou môjho technologického sveta!</p>
+      </div>
+
+      <div class="section-kicker" style="margin-top:42px">Fotogaléria</div>
+      <h2>Moja technická zostava</h2>
+      <p class="intro">Moje zariadenia a pracovné miesto zachytené na fotografiách.</p>
+      <div class="photo-grid">
+        <figure class="photo-card"><img src="images/asus-e510-setup.jpg" alt="ASUS E510 na pracovnom stole s RGB reproduktormi, klávesnicou a myšou" loading="lazy"><figcaption><b>ASUS E510 – pracovné miesto</b><span>Notebook, reproduktory, klávesnica a myš</span></figcaption></figure>
+        <figure class="photo-card"><img src="images/acer-monitor.jpg" alt="Externý monitor Acer" loading="lazy"><figcaption><b>Externý monitor Acer</b><span>Monitor na mojom pracovnom stole</span></figcaption></figure>
+        <figure class="photo-card"><img src="images/modem-device.jpg" alt="Samostatné zariadenie na stole – modem" loading="lazy"><figcaption><b>Modem</b><span>Zariadenie, ktoré slúži ako modem pre router</span></figcaption></figure>
+        <figure class="photo-card"><img src="images/halo-h30g-router-and-modem.jpg" alt="Halo H30G router a optický modem FIBRAIN" loading="lazy"><figcaption><b>Halo H30G a modem FIBRAIN</b><span>Router Halo H30G a pripojený optický modem</span></figcaption></figure>
+      </div>
+<p class="intro" style="margin-top:18px;font-size:.88rem">Poznámka: Z bezpečnostných dôvodov tu nezverejňujem ID zariadenia ani Product ID. Nie sú potrebné na predstavenie technických parametrov počítača.</p>
+    </div>
+  </section>
+
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> Krizlik Official</span><span>Vytvorené s nadšením pre technológie.</span></div></footer>
+<script>
+  const menu=document.getElementById('menu'),links=document.getElementById('links');
+  menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
