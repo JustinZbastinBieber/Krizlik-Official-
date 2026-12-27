@@ -77,6 +77,8 @@
     .photo-card{margin:0;overflow:hidden;border:1px solid #ffffff20;background:linear-gradient(145deg,#102d49,#0a2038);border-radius:18px}
     .photo-card img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#061426}
     .photo-card figcaption{padding:15px 18px;display:flex;flex-direction:column;gap:3px}
+    .setup-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .setup-tag{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #42e0b544;border-radius:999px;background:#42e0b510;color:#dffcf5;font-size:.84rem;font-weight:650}
     .photo-card figcaption span{color:var(--muted);font-size:.9rem}
     @media(max-width:700px){.photo-grid{grid-template-columns:1fr}.photo-card img{max-height:440px}}
 
@@ -160,7 +162,7 @@
       <h2>Moja technická zostava</h2>
       <p class="intro">Moje zariadenia a pracovné miesto zachytené na fotografiách.</p>
       <div class="photo-grid">
-        <figure class="photo-card"><img src="images/asus-e510-setup.jpg" alt="ASUS E510 na pracovnom stole s RGB reproduktormi, Bluetooth reproduktorom, slúchadlami, klávesnicou, myšou a HDD diskom" loading="lazy"><figcaption><b>ASUS E510 – moje pracovné miesto</b><span>Notebook, RGB reproduktory, Bluetooth reproduktor, slúchadlá, klávesnica, myš a HDD disk</span></figcaption></figure>
+        <figure class="photo-card"><img src="images/asus-e510-setup.jpg" alt="ASUS E510 na pracovnom stole s RGB reproduktormi, Bluetooth reproduktorom, slúchadlami, klávesnicou, myšou a HDD diskom" loading="lazy"><figcaption><b>ASUS E510 – moje pracovné miesto</b><span>Moja zostava na prácu, technológie aj zábavu.</span><div class="setup-tags"><span class="setup-tag">💻 ASUS E510</span><span class="setup-tag">🔊 RGB reproduktory</span><span class="setup-tag">🎧 Slúchadlá</span><span class="setup-tag">📶 Bluetooth reproduktor</span><span class="setup-tag">⌨️ Klávesnica</span><span class="setup-tag">🖱️ Myš</span><span class="setup-tag">💾 HDD disk</span></div></figcaption></figure>
         <figure class="photo-card"><img src="images/acer-monitor.jpg" alt="Externý monitor Acer" loading="lazy"><figcaption><b>Externý monitor Acer</b><span>Monitor na mojom pracovnom stole</span></figcaption></figure>
         <figure class="photo-card"><img src="images/modem-device.jpg" alt="Samostatné zariadenie na stole – modem" loading="lazy"><figcaption><b>Modem</b><span>Zariadenie, ktoré slúži ako modem pre router</span></figcaption></figure>
         <figure class="photo-card"><img src="images/halo-h30g-router-and-modem.jpg" alt="Halo H30G router a optický modem FIBRAIN" loading="lazy"><figcaption><b>Halo H30G a modem FIBRAIN</b><span>Router Halo H30G a pripojený optický modem</span></figcaption></figure>
